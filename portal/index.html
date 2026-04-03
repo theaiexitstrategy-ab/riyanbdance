@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riyan Bryant Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../public/css/portal.css">
+</head>
+<body>
+
+<!-- ══════════ LOGIN MODAL ══════════ -->
+<div id="login-overlay">
+  <div class="login-card">
+    <div class="login-logo">RB</div>
+    <h1 class="login-title">Riyan Bryant Portal</h1>
+    <form id="login-form" autocomplete="off">
+      <label for="login-password" class="sr-only">Password</label>
+      <input type="password" id="login-password" placeholder="Enter password" required>
+      <button type="submit" id="login-btn">Sign In</button>
+      <div id="login-error" class="login-error" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════ APP WRAPPER ══════════ -->
+<div id="app" style="display:none">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">RB</div>
+      <span class="sidebar-title">Riyan Bryant Portal</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon">&#x1F4CA;</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="submissions">
+        <span class="nav-icon">&#x1F4E5;</span> Submissions
+        <span class="notification-dot"></span>
+      </a>
+      <a href="#" class="nav-item" data-section="media">
+        <span class="nav-icon">&#x1F5BC;&#xFE0F;</span> Media Manager
+      </a>
+      <a href="#" class="nav-item" data-section="editor">
+        <span class="nav-icon">&#x270F;&#xFE0F;</span> Page Editor
+      </a>
+      <a href="#" class="nav-item" data-section="videos">
+        <span class="nav-icon">&#x1F4F9;</span> Video Manager
+      </a>
+      <a href="#" class="nav-item" data-section="instagram">
+        <span class="nav-icon">&#x1F4F8;</span> Instagram Feed
+      </a>
+      <a href="#" class="nav-item" data-section="schools">
+        <span class="nav-icon">&#x1F3EB;</span> Schools Tracker
+      </a>
+      <a href="#" class="nav-item" data-section="calendar">
+        <span class="nav-icon">&#x1F4C5;</span> Recruiting Calendar
+      </a>
+      <a href="#" class="nav-item" data-section="settings">
+        <span class="nav-icon">&#x2699;&#xFE0F;</span> Settings
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ══════════ MAIN CONTENT AREA ══════════ -->
+  <main class="main-content">
+    <header class="main-header">
+      <h2 id="section-title">Dashboard</h2>
+      <a href="../index.html" class="view-live-link" target="_blank">View Live Page &rarr;</a>
+    </header>
+
+    <!-- ══════════ DASHBOARD SECTION ══════════ -->
+    <section id="dashboard" class="content-section">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <span class="stat-label">Total Coach Contacts</span>
+          <span class="stat-value" id="stat-contacts">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Total Subscribers</span>
+          <span class="stat-value" id="stat-subscribers">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Videos Uploaded</span>
+          <span class="stat-value" id="stat-videos">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Profile Views</span>
+          <span class="stat-value" id="stat-views">0</span>
+        </div>
+      </div>
+
+      <div class="dashboard-row">
+        <div class="activity-feed-wrapper">
+          <h3>Recent Activity</h3>
+          <ul id="activity-feed" class="activity-feed">
+            <!-- Populated by JS -->
+          </ul>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button type="button" class="btn btn-primary" id="quick-upload-video">+ Upload Video</button>
+        <button type="button" class="btn btn-primary" id="quick-add-ig">+ Add IG Post</button>
+        <button type="button" class="btn btn-secondary" id="quick-edit-bio">Edit Bio</button>
+        <a href="../index.html" class="btn btn-secondary" target="_blank">View Live Page &rarr;</a>
+      </div>
+
+      <div class="quick-actions" style="margin-top:12px">
+        <button type="button" class="btn btn-accent" id="open-email-modal">Draft Update Email</button>
+      </div>
+
+      <div class="live-status">
+        <span class="live-dot"></span>
+        <span>www.riyanbdance.com is live</span>
+      </div>
+    </section>
+
+    <!-- ══════════ SUBMISSIONS SECTION ══════════ -->
+    <section id="submissions" class="content-section" style="display:none">
+      <div class="tab-bar">
+        <button type="button" class="tab-btn active" data-tab="contacts-table">Coach Contacts</button>
+        <button type="button" class="tab-btn" data-tab="subscribers-table">Subscribers</button>
+      </div>
+
+      <div class="submissions-toolbar">
+        <label for="submissions-search" class="sr-only">Search</label>
+        <input type="search" id="submissions-search" class="search-input" placeholder="Search submissions...">
+        <label for="submissions-date" class="sr-only">Filter by date</label>
+        <input type="date" id="submissions-date" class="date-filter">
+        <button type="button" class="btn btn-secondary" id="export-csv-btn">Export CSV</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="contacts-table" class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Institution</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Program Type</th>
+              <th>Message</th>
+              <th>Status</th>
+              <th>Tags</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="subscribers-table" class="data-table" style="display:none">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Institution</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══════════ MEDIA MANAGER ══════════ -->
+    <section id="media" class="content-section" style="display:none">
+      <div class="media-grid">
+        <div class="media-panel">
+          <h3>Hero Photo</h3>
+          <img id="hero-preview" class="media-preview" src="" alt="Hero photo preview">
+          <div class="upload-zone" id="hero-upload-zone">
+            <p>Drag &amp; drop or click to browse</p>
+            <input type="file" id="hero-file-input" accept="image/*" hidden>
+          </div>
+          <p class="file-info" id="hero-file-info"></p>
+          <button type="button" class="btn btn-primary" id="save-hero">Save Changes</button>
+        </div>
+
+        <div class="media-panel">
+          <h3>Profile Photo</h3>
+          <img id="profile-preview" class="media-preview" src="" alt="Profile photo preview">
+          <div class="upload-zone" id="profile-upload-zone">
+            <p>Drag &amp; drop or click to browse</p>
+            <input type="file" id="profile-file-input" accept="image/*" hidden>
+          </div>
+          <p class="file-info" id="profile-file-info"></p>
+          <button type="button" class="btn btn-primary" id="save-profile">Save Changes</button>
+        </div>
+      </div>
+      <p class="helper-text">In production, connect this to your hosting provider's file upload API or Supabase Storage.</p>
+    </section>
+
+    <!-- ══════════ PAGE EDITOR ══════════ -->
+    <section id="editor" class="content-section" style="display:none">
+      <div class="editor-group">
+        <label for="edit-bio">Bio Paragraph</label>
+        <textarea id="edit-bio" rows="5" placeholder="Write Riyan's bio..."></textarea>
+      </div>
+
+      <div class="editor-group">
+        <label for="edit-status">Recruiting Status</label>
+        <select id="edit-status">
+          <option value="open">Open to Contact</option>
+          <option value="campus-visits">Campus Visits</option>
+          <option value="official-visits">Official Visits</option>
+          <option value="decision-made">Decision Made</option>
+        </select>
+      </div>
+
+      <div class="editor-group">
+        <label for="edit-ticker">Ticker Text</label>
+        <textarea id="edit-ticker" rows="3" placeholder="Breaking news ticker text..."></textarea>
+      </div>
+
+      <div class="editor-group">
+        <h3>Stats Bar</h3>
+        <div class="stats-editor">
+          <div class="stat-pair">
+            <label for="edit-stat-1-label">Stat 1 Label</label>
+            <input type="text" id="edit-stat-1-label" placeholder="Label">
+            <label for="edit-stat-1-value">Stat 1 Value</label>
+            <input type="text" id="edit-stat-1-value" placeholder="Value">
+          </div>
+          <div class="stat-pair">
+            <label for="edit-stat-2-label">Stat 2 Label</label>
+            <input type="text" id="edit-stat-2-label" placeholder="Label">
+            <label for="edit-stat-2-value">Stat 2 Value</label>
+            <input type="text" id="edit-stat-2-value" placeholder="Value">
+          </div>
+          <div class="stat-pair">
+            <label for="edit-stat-3-label">Stat 3 Label</label>
+            <input type="text" id="edit-stat-3-label" placeholder="Label">
+            <label for="edit-stat-3-value">Stat 3 Value</label>
+            <input type="text" id="edit-stat-3-value" placeholder="Value">
+          </div>
+          <div class="stat-pair">
+            <label for="edit-stat-4-label">Stat 4 Label</label>
+            <input type="text" id="edit-stat-4-label" placeholder="Label">
+            <label for="edit-stat-4-value">Stat 4 Value</label>
+            <input type="text" id="edit-stat-4-value" placeholder="Value">
+          </div>
+          <div class="stat-pair">
+            <label for="edit-stat-5-label">Stat 5 Label</label>
+            <input type="text" id="edit-stat-5-label" placeholder="Label">
+            <label for="edit-stat-5-value">Stat 5 Value</label>
+            <input type="text" id="edit-stat-5-value" placeholder="Value">
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-group">
+        <h3>Schools of Interest</h3>
+        <ul id="edit-schools-list" class="editable-list">
+          <!-- Populated by JS, each item has a remove button -->
+        </ul>
+        <div class="add-item-row">
+          <label for="add-school-input" class="sr-only">Add school</label>
+          <input type="text" id="add-school-input" placeholder="Add a school...">
+          <button type="button" class="btn btn-small" id="add-school-btn">Add</button>
+        </div>
+      </div>
+
+      <div class="editor-group">
+        <label for="edit-contact-webhook">Contact Form Webhook URL</label>
+        <input type="url" id="edit-contact-webhook" placeholder="https://...">
+      </div>
+
+      <div class="editor-group">
+        <label for="edit-subscribe-webhook">Subscribe Form Webhook URL</label>
+        <input type="url" id="edit-subscribe-webhook" placeholder="https://...">
+      </div>
+
+      <div class="editor-actions">
+        <button type="button" class="btn btn-primary" id="save-editor">Save All Changes</button>
+        <a href="../index.html" class="btn btn-secondary" target="_blank">&rarr; Open Live Page</a>
+      </div>
+    </section>
+
+    <!-- ══════════ VIDEO MANAGER ══════════ -->
+    <section id="videos" class="content-section" style="display:none">
+      <div class="upload-zone upload-zone-lg" id="video-upload-zone">
+        <p>Drag &amp; drop video files here or click to browse</p>
+        <p class="upload-hint">Accepts .mp4, .mov</p>
+        <input type="file" id="video-file-input" accept=".mp4,.mov" hidden>
+      </div>
+      <div id="video-size-warning" class="file-size-warning"></div>
+
+      <div class="editor-group">
+        <h3>Build Highlight Reel</h3>
+        <p class="helper-text">Drag and drop to reorder videos for display on the live page.</p>
+        <ul id="highlight-reel-order" class="reorder-list">
+          <!-- Populated by JS; draggable list items -->
+        </ul>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="videos-table" class="data-table">
+          <thead>
+            <tr>
+              <th>Thumbnail</th>
+              <th>Title</th>
+              <th>Duration</th>
+              <th>Date Added</th>
+              <th>Featured</th>
+              <th>Embed URL</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+      <p class="helper-text">To enable real video hosting, connect to Supabase Storage or Cloudflare R2.</p>
+    </section>
+
+    <!-- ══════════ INSTAGRAM FEED MANAGER ══════════ -->
+    <section id="instagram" class="content-section" style="display:none">
+      <h3>Manage Instagram Posts on Your Profile</h3>
+
+      <div class="ig-add-form">
+        <div class="editor-group">
+          <label for="ig-post-url">Instagram Post URL</label>
+          <input type="url" id="ig-post-url" placeholder="https://www.instagram.com/p/...">
+        </div>
+        <div class="editor-group">
+          <label for="ig-thumb-url">Thumbnail URL</label>
+          <input type="url" id="ig-thumb-url" placeholder="https://...">
+        </div>
+        <div class="editor-group">
+          <label for="ig-caption">Caption</label>
+          <textarea id="ig-caption" rows="3" placeholder="Post caption..."></textarea>
+        </div>
+        <div class="editor-group">
+          <label for="ig-order">Display Order</label>
+          <input type="number" id="ig-order" min="1" placeholder="1">
+        </div>
+        <button type="button" class="btn btn-primary" id="add-ig-post-btn">Add Post</button>
+      </div>
+
+      <h4>Current Posts</h4>
+      <div id="ig-posts-grid" class="ig-grid">
+        <!-- Populated by JS: 3-column grid of cards -->
+        <!-- Each card: thumbnail/placeholder, caption, [Edit] [Remove] [up/down] -->
+      </div>
+      <p class="helper-text">Feature posts from @pattonville_vdt and @theofficialdanceplus.</p>
+    </section>
+
+    <!-- ══════════ SCHOOLS TRACKER ══════════ -->
+    <section id="schools" class="content-section" style="display:none">
+      <div class="schools-toolbar">
+        <button type="button" class="btn btn-primary" id="open-add-school-modal">+ Add School</button>
+        <button type="button" class="btn btn-secondary" id="export-schools-csv">Export CSV</button>
+      </div>
+
+      <!-- Add School Modal -->
+      <div id="add-school-modal" class="modal-overlay" style="display:none">
+        <div class="modal-card">
+          <h3>Add School</h3>
+          <div class="editor-group">
+            <label for="school-name">School Name</label>
+            <input type="text" id="school-name" placeholder="University name">
+          </div>
+          <div class="editor-group">
+            <label for="school-program">Program</label>
+            <input type="text" id="school-program" placeholder="Dance / Dance Team / Pom">
+          </div>
+          <div class="editor-group">
+            <label for="school-division">Division</label>
+            <select id="school-division">
+              <option value="D1">Division I</option>
+              <option value="D2">Division II</option>
+              <option value="D3">Division III</option>
+              <option value="NAIA">NAIA</option>
+              <option value="JuCo">JuCo</option>
+            </select>
+          </div>
+          <div class="editor-group">
+            <label for="school-coach-name">Coach Name</label>
+            <input type="text" id="school-coach-name" placeholder="Coach name">
+          </div>
+          <div class="editor-group">
+            <label for="school-coach-email">Coach Email</label>
+            <input type="email" id="school-coach-email" placeholder="coach@university.edu">
+          </div>
+          <div class="editor-group">
+            <label for="school-notes">Notes</label>
+            <textarea id="school-notes" rows="3" placeholder="Notes about this school..."></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="add-school-submit">Add School</button>
+            <button type="button" class="btn btn-secondary" id="close-add-school-modal">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="kanban-board" class="kanban-board">
+        <div class="kanban-col" data-status="on-radar">
+          <h4 class="kanban-header">On Radar</h4>
+          <div class="kanban-drop-area">
+            <!-- Draggable school-card elements populated by JS -->
+          </div>
+        </div>
+        <div class="kanban-col" data-status="contacted">
+          <h4 class="kanban-header">Contacted</h4>
+          <div class="kanban-drop-area"></div>
+        </div>
+        <div class="kanban-col" data-status="responded">
+          <h4 class="kanban-header">Responded</h4>
+          <div class="kanban-drop-area"></div>
+        </div>
+        <div class="kanban-col" data-status="campus-visit">
+          <h4 class="kanban-header">Campus Visit</h4>
+          <div class="kanban-drop-area"></div>
+        </div>
+        <div class="kanban-col" data-status="offered">
+          <h4 class="kanban-header">Offered</h4>
+          <div class="kanban-drop-area"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ RECRUITING CALENDAR ══════════ -->
+    <section id="calendar" class="content-section" style="display:none">
+      <div class="calendar-header">
+        <button type="button" class="btn btn-small" id="cal-prev">&larr;</button>
+        <h3 id="cal-month-year">April 2026</h3>
+        <button type="button" class="btn btn-small" id="cal-next">&rarr;</button>
+      </div>
+
+      <div class="calendar-day-headers">
+        <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+      </div>
+      <div id="cal-grid" class="calendar-grid">
+        <!-- Day cells populated by JS; each cell is clickable to add event -->
+      </div>
+
+      <!-- Add/Edit Event Modal -->
+      <div id="event-modal" class="modal-overlay" style="display:none">
+        <div class="modal-card">
+          <h3>Add / Edit Event</h3>
+          <div class="editor-group">
+            <label for="event-date">Date</label>
+            <input type="date" id="event-date">
+          </div>
+          <div class="editor-group">
+            <label for="event-title">Title</label>
+            <input type="text" id="event-title" placeholder="Event title">
+          </div>
+          <div class="editor-group">
+            <label for="event-type">Type</label>
+            <select id="event-type">
+              <option value="showcase">Showcase</option>
+              <option value="campus-visit">Campus Visit</option>
+              <option value="competition">Competition</option>
+              <option value="deadline">Deadline</option>
+              <option value="meeting">Meeting</option>
+            </select>
+          </div>
+          <div class="editor-group">
+            <label for="event-notes">Notes</label>
+            <textarea id="event-notes" rows="3" placeholder="Additional details..."></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="save-event">Save Event</button>
+            <button type="button" class="btn btn-danger" id="delete-event">Delete Event</button>
+            <button type="button" class="btn btn-secondary" id="close-event-modal">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="upcoming-sidebar">
+        <h4>Upcoming Events</h4>
+        <ul id="upcoming-events">
+          <!-- Next 5 events populated by JS -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- ══════════ SETTINGS ══════════ -->
+    <section id="settings" class="content-section" style="display:none">
+      <div class="settings-group">
+        <h3>Change Portal Password</h3>
+        <div class="editor-group">
+          <label for="current-password">Current Password</label>
+          <input type="password" id="current-password" placeholder="Current password">
+        </div>
+        <div class="editor-group">
+          <label for="new-password">New Password</label>
+          <input type="password" id="new-password" placeholder="New password">
+        </div>
+        <button type="button" class="btn btn-primary" id="update-password-btn">Update Password</button>
+      </div>
+
+      <div class="settings-group">
+        <h3>Feature Toggles</h3>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggle-views" checked>
+          <span class="toggle-switch"></span>
+          Show page view counter
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggle-countdown" checked>
+          <span class="toggle-switch"></span>
+          Show countdown timer
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="toggle-coach-sidebar" checked>
+          <span class="toggle-switch"></span>
+          Show coach sticky sidebar
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <h3>NLI Signing Date</h3>
+        <div class="editor-group">
+          <label for="nli-date">Signing Date</label>
+          <input type="date" id="nli-date" value="2026-11-13">
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Webhook URLs</h3>
+        <div class="editor-group">
+          <label for="settings-contact-webhook">Contact Form URL</label>
+          <input type="url" id="settings-contact-webhook" placeholder="https://...">
+        </div>
+        <div class="editor-group">
+          <label for="settings-subscribe-webhook">Subscribe Form URL</label>
+          <input type="url" id="settings-subscribe-webhook" placeholder="https://...">
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>QR Code Generator</h3>
+        <div class="editor-group">
+          <label for="qr-url">URL</label>
+          <input type="url" id="qr-url" value="https://www.riyanbdance.com">
+        </div>
+        <button type="button" class="btn btn-primary" id="generate-qr-btn">Generate QR Code</button>
+        <div class="qr-display">
+          <img id="qr-code-img" src="" alt="Generated QR Code">
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Shareable Link Generator</h3>
+        <div class="editor-group">
+          <label for="utm-base">Base URL</label>
+          <input type="url" id="utm-base" value="https://www.riyanbdance.com">
+        </div>
+        <div class="editor-group">
+          <label for="utm-source">UTM Source</label>
+          <input type="text" id="utm-source" placeholder="e.g. email">
+        </div>
+        <div class="editor-group">
+          <label for="utm-medium">UTM Medium</label>
+          <input type="text" id="utm-medium" placeholder="e.g. coach-outreach">
+        </div>
+        <div class="editor-group">
+          <label for="utm-campaign">UTM Campaign</label>
+          <input type="text" id="utm-campaign" placeholder="e.g. spring-2026">
+        </div>
+        <div class="editor-group">
+          <label for="generated-link">Generated URL</label>
+          <input type="text" id="generated-link" readonly placeholder="Generated link appears here">
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Backup</h3>
+        <div class="backup-actions">
+          <button type="button" class="btn btn-secondary" id="export-backup-btn">Export Full Backup</button>
+          <button type="button" class="btn btn-secondary" id="import-backup-btn">Import Backup</button>
+          <input type="file" id="import-backup-input" accept=".json" hidden>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ══════════ EMAIL COMPOSER MODAL ══════════ -->
+<div id="email-modal" class="modal-overlay" style="display:none">
+  <div class="modal-card modal-card-lg">
+    <h3>Draft Update Email</h3>
+    <div class="editor-group">
+      <label for="email-recipient">Recipient Name</label>
+      <input type="text" id="email-recipient" placeholder="Coach name">
+    </div>
+    <div class="editor-group">
+      <label for="email-body">Email Body</label>
+      <textarea id="email-body" rows="10">Hi Coach [Name],
+
+I wanted to share my latest film and recruiting update. I have been working hard this season and would love the opportunity to be a part of your program.
+
+Please visit my recruiting page for my full highlight reel, stats, and contact information:
+https://www.riyanbdance.com
+
+Thank you for your time and consideration.
+
+Best regards,
+Riyan Bryant</textarea>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="copy-email-btn">Copy to Clipboard</button>
+      <button type="button" class="btn btn-secondary" id="close-email-modal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/portal.js"></script>
+</body>
+</html>
